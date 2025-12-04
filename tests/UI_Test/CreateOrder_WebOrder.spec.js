@@ -1,0 +1,34 @@
+import { test, expect } from '@playwright/test';
+
+test('@smoke test', async ({ page }) => {
+  await page.goto('http://secure.smartbearsoftware.com/samples/TestComplete11/WebOrders/Login.aspx?ReturnUrl=%2fsamples%2fTestComplete11%2fWebOrders%2fDefault.aspx');
+  await page.getByRole('textbox', { name: 'Username:' }).click();
+  await page.getByRole('textbox', { name: 'Username:' }).fill('Tester');
+  await page.getByRole('textbox', { name: 'Password:' }).click();
+  await page.getByRole('textbox', { name: 'Password:' }).fill('test');
+  await page.getByRole('button', { name: 'Login' }).click();
+  await page.getByRole('link', { name: 'Order', exact: true }).click();
+  await page.getByRole('textbox', { name: 'Quantity:*' }).click();
+  await page.getByRole('textbox', { name: 'Quantity:*' }).fill('1');
+  await page.getByRole('textbox', { name: 'Customer name:*' }).click();
+  await page.getByRole('textbox', { name: 'Customer name:*' }).fill('Sai');
+  await page.getByRole('textbox', { name: 'Street:*' }).click();
+  await page.getByRole('textbox', { name: 'Street:*' }).fill('Madhapur');
+  await page.getByRole('textbox', { name: 'City:*' }).click();
+  await page.getByRole('textbox', { name: 'City:*' }).fill('Hyderabad');
+  await page.getByRole('textbox', { name: 'State:' }).click();
+  await page.getByRole('textbox', { name: 'State:' }).fill('Telangana');
+  await page.getByRole('textbox', { name: 'Zip:*' }).click();
+  await page.getByRole('textbox', { name: 'Zip:*' }).fill('500083');
+  await page.getByRole('radio', { name: 'Visa' }).check();
+  await page.getByRole('textbox', { name: 'Card Nr:*' }).click();
+  await page.getByRole('textbox', { name: 'Card Nr:*' }).fill('4342534587654323');
+  await page.getByRole('textbox', { name: 'Expire date (mm/yy):*' }).click();
+  await page.getByRole('textbox', { name: 'Expire date (mm/yy):*' }).fill('04/30');
+  await page.getByRole('link', { name: 'Process' }).click();
+  await page.getByRole('link', { name: 'View all orders' }).click();
+  await page.getByRole('cell', { name: 'Sai', exact: true }).click();
+  await page.locator('#ctl00_MainContent_orderGrid_ctl02_OrderSelector').check();
+  await page.getByRole('link', { name: 'Logout' }).click();
+  await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
+});
